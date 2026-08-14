@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "pretendard/dist/web/variable/pretendardvariable.css";
 
 :root {
   --background: #ffffff;
@@ -10,6 +11,10 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-pretendard: "Pretendard Variable", var(--font-geist-sans);
+  --font-encode: var(--font-encode-sans-expanded);
+  --font-script: var(--font-script-substitute);
+  --font-aldrich: var(--font-aldrich-raw), monospace;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -23,4 +28,107 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Hide browser-native password reveal/clear controls so only our custom
+   eye-toggle icon shows (Edge/IE + Chrome/Safari inject their own). */
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear {
+  display: none;
+}
+
+input[type="password"]::-webkit-textfield-decoration-container,
+input[type="password"]::-webkit-credentials-auto-fill-button,
+input[type="password"]::-webkit-strong-password-auto-fill-button {
+  display: none !important;
+  visibility: hidden;
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+}
+
+/* Sidebar "Recent" chat titles: ellipsis-truncated at rest, marquee-scroll
+   on hover to reveal the full title, snapping back on mouse-leave. */
+.sidebar-recent-item {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.sidebar-recent-item .marquee-text {
+  display: inline-block;
+}
+
+.sidebar-recent-item:hover {
+  text-overflow: clip;
+}
+
+.sidebar-recent-item:hover .marquee-text {
+  animation: sidebar-marquee 6s ease-in-out infinite alternate;
+}
+
+@keyframes sidebar-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-38%);
+  }
+}
+
+/* Home screen AI orb: an organic, jelly-like blob instead of a static
+   graphic. The outer wrapper morphs through irregular border-radius
+   shapes and drifts/rotates slowly; the inner image drifts independently
+   underneath so its purple gradient seems to move within the blob. */
+.ai-orb-wrap {
+  overflow: hidden;
+  animation: ai-orb-morph 6s ease-in-out infinite;
+  filter: drop-shadow(0 0 16px rgba(124, 58, 237, 0.28));
+}
+
+.ai-orb-inner {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: ai-orb-drift 6s ease-in-out infinite;
+}
+
+@keyframes ai-orb-morph {
+  0%,
+  100% {
+    border-radius: 62% 38% 35% 65% / 62% 35% 65% 38%;
+    transform: rotate(0deg) scale(0.95);
+  }
+  25% {
+    border-radius: 38% 62% 65% 35% / 45% 62% 38% 55%;
+    transform: rotate(5deg) scale(1.075);
+  }
+  50% {
+    border-radius: 35% 65% 62% 38% / 40% 65% 35% 60%;
+    transform: rotate(-4deg) scale(0.925);
+  }
+  75% {
+    border-radius: 58% 42% 42% 58% / 35% 58% 42% 65%;
+    transform: rotate(3deg) scale(1.04);
+  }
+}
+
+@keyframes ai-orb-drift {
+  0%,
+  100% {
+    transform: scale(1.1) translate(0, 0);
+  }
+  33% {
+    transform: scale(1.16) translate(2.5%, -2%);
+  }
+  66% {
+    transform: scale(1.13) translate(-1.5%, 2%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-orb-wrap,
+  .ai-orb-inner {
+    animation: none;
+  }
 }
